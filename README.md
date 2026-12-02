@@ -2,7 +2,7 @@
 
 <p align="center">
   <img alt="C++17" src="https://img.shields.io/badge/C%2B%2B-17-00599C?logo=cplusplus&logoColor=white" />
-  <img alt="Problems solved: 153" src="https://img.shields.io/badge/problems-153-4c1" />
+  <img alt="Problems solved: 159" src="https://img.shields.io/badge/problems-159-4c1" />
   <img alt="USACO" src="https://img.shields.io/badge/USACO-bronze%20%7C%20silver%20%7C%20gold-1f6feb" />
   <img alt="CSES" src="https://img.shields.io/badge/judge-CSES-6f42c1" />
   <img alt="Codeforces" src="https://img.shields.io/badge/judge-Codeforces-1F8ACB" />
@@ -23,7 +23,7 @@ compiles on its own, runs on its own, and can be read on its own.
 ```
 bronze/     USACO Bronze topics: simulation, greedy, complete search, casework, sorting, maps, rectangles, graphs
 silver/     USACO Silver topics: binary search, prefix sums, two pointers, sorting, greedy, priority queues, graphs, trees, bitwise
-gold/       USACO Gold topics: divisibility, modular arithmetic, combinatorics
+gold/       USACO Gold topics: divisibility, modular arithmetic, combinatorics, dynamic programming
 ```
 
 A problem lives in its own directory under a topic. Older topics group the
@@ -149,9 +149,36 @@ written in Chinese.
 |---|---|---|
 | [`divisibility`](gold/divisibility) | 3 | Factor into primes, then count with Euler's totient and coprimality |
 | [`modular-arithmetic`](gold/modular-arithmetic) | 3 | Fast power, Fermat's little theorem, and modular inverses |
-| [`combinatorics`](gold/combinatorics) | 2 | Count with factorials, inverse factorials, and recurrences modulo a prime |
+| [`combinatorics`](gold/combinatorics) | 4 | Count with factorials, inverse factorials, and recurrences modulo a prime |
+| [`dp`](gold/dp) | 4 | Build the answer from smaller states held in a table |
 
 ## Releases
+
+### 2026-11-25 to 2026-11-29
+
+Gold opened a dynamic programming topic, and combinatorics grew to four
+problems. These solutions are single `.cpp` files, without sample files.
+
+- **`gold/combinatorics/easy/candy-lottery.cpp`** — [CSES Candy Lottery](https://cses.fi/problemset/task/1727).
+  Sums `m · P(max = m)` over every `m`. The chance that the maximum is `m`
+  equals `(m/k)^n - ((m-1)/k)^n`. The output rounds half to even by hand, at
+  six decimals.
+- **`gold/combinatorics/easy/distributing-apples.cpp`** — [CSES Distributing Apples](https://cses.fi/problemset/task/1716).
+  Counts the splits with stars and bars, as `C(n + m - 1, n - 1)` modulo
+  `1e9+7`.
+- **`gold/dp/frog-i.cpp`** — [AtCoder DP Frog 1](https://atcoder.jp/contests/dp/tasks/dp_a).
+  Pulls each stone's lowest cost from the one or two stones before it.
+- **`gold/dp/mortal-kombat-tower.cpp`** — [Codeforces 1418C](https://codeforces.com/problemset/problem/1418/C).
+  Keeps the fewest skip points per boss and per next player. Each turn kills
+  one or two bosses.
+- **`gold/dp/hps.cpp`** — [USACO Hoof, Paper, Scissors](https://usaco.org/index.php?page=viewproblem2&cpid=694).
+  Tracks the best win count by game, switches used, and current gesture.
+- **`gold/dp/increasing-frequency.cpp`** — [Codeforces 1082E](https://codeforces.com/problemset/problem/1082/E).
+  Runs Kadane's scan once per value. Each value counts as +1, and each `c`
+  between two copies counts as -1. The answer adds the best gain to the count
+  of `c`.
+- **`gold/dp/time-is-money.cpp`** holds an empty `main` for [USACO Time is Mooney](https://usaco.org/index.php?page=viewproblem2&cpid=993).
+  The solution is still to write.
 
 ### 2026-11-23 to 2026-11-24
 
